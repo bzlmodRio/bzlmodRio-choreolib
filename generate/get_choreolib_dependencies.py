@@ -34,9 +34,8 @@ def get_choreolib_dependencies(
     use_local_allwpilib=False,
     use_local_opencv=False,
     use_local_ni=True,
-    allwpilib_version_override="2026.1.1",
-    opencv_version_override="2025.4.10.0-3.bcr3",
-    ni_version_override="2026.1.0",
+    allwpilib_version_override="2027.0.0-alpha-8",
+    opencv_version_override="2027.4.13.0-3",
 ):
     SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))
 
@@ -45,7 +44,6 @@ def get_choreolib_dependencies(
             use_local_opencv=use_local_opencv,
             use_local_ni=use_local_ni,
             opencv_version_override=opencv_version_override,
-            ni_version_override=ni_version_override,
         ),
         use_local_version=use_local_allwpilib,
         local_rel_folder="../../libraries/bzlmodRio-allwpilib",
@@ -63,13 +61,15 @@ def get_choreolib_dependencies(
                 artifact_install_name="ChoreoLib",
                 deps=[
                     allwpilib_dependency.container.get_cc_dependency("wpilibc-cpp"),
-                    allwpilib_dependency.container.get_cc_dependency(
-                        "wpilibNewCommands-cpp"
-                    ),
+                    allwpilib_dependency.container.get_cc_dependency("drivers-cpp"),
+                    allwpilib_dependency.container.get_cc_dependency("fields-cpp"),
                 ],
             ),
         },
-        maven_dependency_ignore_list=["gson"],
+        maven_dependency_ignore_list=[
+            "gson",
+            "ChoreoLib-commands2-java",
+        ],
     )
     group.add_module_dependency(allwpilib_dependency)
 
@@ -78,7 +78,9 @@ def get_choreolib_dependencies(
         deps=[
             "ChoreoLib-cpp",
             "wpilibc-cpp",
-            "wpilibNewCommands-cpp",
+            "drivers-cpp",
+            "fields-cpp",
+            "mrclib-cpp",
         ],
         platform_deps={},
         jni_deps={
@@ -91,10 +93,10 @@ def get_choreolib_dependencies(
         group_id=f"choreo",
         deps=[
             "wpilibj-java",
-            "wpilibNewCommands-java",
+            "commandsv2-java",
         ],
         maven_deps=[
-            ("com.google.code.gson:gson", "2.10.1"),
+            ("com.google.code.gson:gson", "2.11.0"),
         ],
     )
 
