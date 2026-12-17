@@ -5580,7 +5580,7 @@
     },
     "@@bzlmodrio-choreolib+//:maven_cpp_deps.bzl%deps": {
       "general": {
-        "bzlTransitiveDigest": "0OPpMuAQNCrzwooASUB0ADXw4xo9P6EU+bHxLNC4CyE=",
+        "bzlTransitiveDigest": "BkUWw+Rz6SvPuYhVIXVom9FUHVxrjXXP0D66UXVNHfg=",
         "usagesDigest": "xAWZqEPQEl80C2loH/P2NaguqP4t4TfbXbu1L9wXTOY=",
         "recordedFileInputs": {},
         "recordedDirentsInputs": {},
@@ -5619,6 +5619,8 @@
               "patch_cmds": [
                 "install_name_tool -id @rpath/libChoreoLib.dylib osx/universal/shared/libChoreoLib.dylib",
                 "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libdrivers.dylib @rpath/libdrivers.dylib osx/universal/shared/libChoreoLib.dylib",
+                "install_name_tool -change libfields.dylib @rpath/libfields.dylib osx/universal/shared/libChoreoLib.dylib",
                 "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libChoreoLib.dylib",
                 "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libChoreoLib.dylib",
                 "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libChoreoLib.dylib",

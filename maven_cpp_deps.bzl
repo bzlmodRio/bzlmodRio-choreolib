@@ -53,6 +53,8 @@ def __setup_bzlmodrio_choreolib_cpp_dependencies(mctx):
         patch_cmds = [
             "install_name_tool -id @rpath/libChoreoLib.dylib osx/universal/shared/libChoreoLib.dylib",
             "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libChoreoLib.dylib",
+            "install_name_tool -change libdrivers.dylib @rpath/libdrivers.dylib osx/universal/shared/libChoreoLib.dylib",
+            "install_name_tool -change libfields.dylib @rpath/libfields.dylib osx/universal/shared/libChoreoLib.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libChoreoLib.dylib",
             "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libChoreoLib.dylib",
             "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libChoreoLib.dylib",
