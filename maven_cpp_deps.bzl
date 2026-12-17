@@ -26,37 +26,37 @@ def __setup_bzlmodrio_choreolib_cpp_dependencies(mctx):
     maybe(
         http_archive,
         "bazelrio_choreo_choreolib-cpp_headers",
-        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2026.0.3/ChoreoLib-cpp-2026.0.3-headers.zip",
-        sha256 = "f7b5d92ab13a6770c43ffb488c6ec452e5894401fc4159889284df240c305f7f",
+        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-headers.zip",
+        sha256 = "d4423c48f947b9a4a2b282768e4a64606b0d8d457dd589b88a3c30edf9b95995",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
         "bazelrio_choreo_choreolib-cpp_windowsx86-64",
-        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2026.0.3/ChoreoLib-cpp-2026.0.3-windowsx86-64.zip",
-        sha256 = "b8aa7c4fcb3762f37f0fd1c16bc108f89f781736b63c6540a83a4779c42e2b15",
+        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-windowsx86-64.zip",
+        sha256 = "82dfe067156a97d2c11d3ed506ef4aaab302f8f45b8e5f2707795941477b211a",
         build_file = "@bzlmodrio-choreolib//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         "bazelrio_choreo_choreolib-cpp_linuxx86-64",
-        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2026.0.3/ChoreoLib-cpp-2026.0.3-linuxx86-64.zip",
-        sha256 = "95d28f48a2393119bd0e516ae0baec148fd928114a67d81028d1bbe0a3026772",
+        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-linuxx86-64.zip",
+        sha256 = "3e0635b5112a7c66b1e9b02f2ea98c42d9f5dbbce0aa0c5e30d6575fdeec29bc",
         build_file = "@bzlmodrio-choreolib//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         "bazelrio_choreo_choreolib-cpp_osxuniversal",
-        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2026.0.3/ChoreoLib-cpp-2026.0.3-osxuniversal.zip",
-        sha256 = "b9fce7a8a29b154862c6e2ecce3e501737f2b261ab3a97a07ac1add92deafb2c",
+        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-osxuniversal.zip",
+        sha256 = "9686823d78669389b336d040f895a652a6e090456194b314514bf1ee033c7475",
         build_file = "@bzlmodrio-choreolib//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel",
         patch_cmds = [
             "install_name_tool -id @rpath/libChoreoLib.dylib osx/universal/shared/libChoreoLib.dylib",
-            "install_name_tool -change libcameraserver.dylib @rpath/libcameraserver.dylib osx/universal/shared/libChoreoLib.dylib",
-            "install_name_tool -change libcscore.dylib @rpath/libcscore.dylib osx/universal/shared/libChoreoLib.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libChoreoLib.dylib",
             "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libChoreoLib.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libChoreoLib.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libChoreoLib.dylib",
             "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libChoreoLib.dylib",
-            "install_name_tool -change libwpilibNewCommands.dylib @rpath/libwpilibNewCommands.dylib osx/universal/shared/libChoreoLib.dylib",
             "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libChoreoLib.dylib",
             "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libChoreoLib.dylib",
             "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libChoreoLib.dylib",
@@ -65,64 +65,54 @@ def __setup_bzlmodrio_choreolib_cpp_dependencies(mctx):
     )
     maybe(
         http_archive,
-        "bazelrio_choreo_choreolib-cpp_linuxathena",
-        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2026.0.3/ChoreoLib-cpp-2026.0.3-linuxathena.zip",
-        sha256 = "e08139e13c12aa7f3c27ef2d63eaf63e0743ebae1da2ba0efef45d16004939b1",
-        build_file = "@bzlmodrio-choreolib//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_choreo_choreolib-cpp_linuxarm32",
-        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2026.0.3/ChoreoLib-cpp-2026.0.3-linuxarm32.zip",
-        sha256 = "7d181c6286a24fc1f939ba1eb228598fa3545698725d4dece5c332c38812a291",
-        build_file = "@bzlmodrio-choreolib//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
         "bazelrio_choreo_choreolib-cpp_linuxarm64",
-        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2026.0.3/ChoreoLib-cpp-2026.0.3-linuxarm64.zip",
-        sha256 = "ff8df4645216510eff0515758df09a7069a24933875de11d28bff7781f452398",
+        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-linuxarm64.zip",
+        sha256 = "a3c0d20a7619e8ed2f0e3ae1e2dcfcb4c0dfd903d3929eb2912a5936b4652619",
+        build_file = "@bzlmodrio-choreolib//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel",
+    )
+    maybe(
+        http_archive,
+        "bazelrio_choreo_choreolib-cpp_linuxsystemcore",
+        url = "https://frcmaven.wpi.edu/artifactory/sleipnirgroup-mvn-release/choreo/ChoreoLib-cpp/2027.0.0-alpha-3/ChoreoLib-cpp-2027.0.0-alpha-3-linuxsystemcore.zip",
+        sha256 = "799c82a8e9f4cda453e323a718100b59a6ca687ca836bfbc845af1c85ef7d56f",
         build_file = "@bzlmodrio-choreolib//private/cpp/ChoreoLib-cpp:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
         name = "bazelrio_choreo_linux-x86_64-standalone",
-        url = "https://github.com/SleipnirGroup/Choreo/releases/download/v2026.0.3/Choreo-v2026.0.3-Linux-x86_64-standalone.zip",
-        sha256 = "e70d421d067ed3faeaeae4ad537ab7e82eabce98354e694820b612190ab1de4b",
+        url = "https://github.com/SleipnirGroup/Choreo/releases/download/v2027.0.0-alpha-3/Choreo-v2027.0.0-alpha-3-Linux-x86_64-standalone.zip",
+        sha256 = "de8fc9a7554823ae4825215c53d187aa4f52122c045b9a579181cc9e000a9d9b",
         build_file_content = """exports_files(["choreo", "choreo-cli", ])""",
     )
     maybe(
         http_archive,
         name = "bazelrio_choreo_macos-aarch64-standalone",
-        url = "https://github.com/SleipnirGroup/Choreo/releases/download/v2026.0.3/Choreo-v2026.0.3-macOS-aarch64-standalone.zip",
-        sha256 = "df9bf5c383d129bcb2965c97f1f3c9bb1ece553a28a190a605edb457df308e12",
+        url = "https://github.com/SleipnirGroup/Choreo/releases/download/v2027.0.0-alpha-3/Choreo-v2027.0.0-alpha-3-macOS-aarch64-standalone.zip",
+        sha256 = "de571a99f9bbf740c38bdc4dc247bd51a7aac06b1f7073932ed89035184f3b5e",
         build_file_content = """exports_files(["choreo", "choreo-cli", ])""",
     )
     maybe(
         http_archive,
         name = "bazelrio_choreo_macos-x86_64-standalone",
-        url = "https://github.com/SleipnirGroup/Choreo/releases/download/v2026.0.3/Choreo-v2026.0.3-macOS-x86_64-standalone.zip",
-        sha256 = "4b0f1836f26ec75bf14b08820b55f9be7fe9dd711df76ec11a397917bc4295f5",
+        url = "https://github.com/SleipnirGroup/Choreo/releases/download/v2027.0.0-alpha-3/Choreo-v2027.0.0-alpha-3-macOS-x86_64-standalone.zip",
+        sha256 = "b7c8be1a766b495fdb69981a17ad8be07f620dd9ccb6b621a50a01d56c6ff5f6",
         build_file_content = """exports_files(["choreo", "choreo-cli", ])""",
     )
     maybe(
         http_archive,
         name = "bazelrio_choreo_windows-aarch64-standalone",
-        url = "https://github.com/SleipnirGroup/Choreo/releases/download/v2026.0.3/Choreo-v2026.0.3-Windows-aarch64-standalone.zip",
-        sha256 = "1307205574d2d7e4fbf7d6eb80a7d6cad3b5620c316880b2d54484154f98459f",
+        url = "https://github.com/SleipnirGroup/Choreo/releases/download/v2027.0.0-alpha-3/Choreo-v2027.0.0-alpha-3-Windows-aarch64-standalone.zip",
+        sha256 = "27c316b5468978b13aa8313e4c8e34f2273d117a024823e42167687d13966d74",
         build_file_content = """exports_files(["choreo.exe", "choreo-cli.exe", ])""",
     )
     maybe(
         http_archive,
         name = "bazelrio_choreo_windows-x86_64-standalone",
-        url = "https://github.com/SleipnirGroup/Choreo/releases/download/v2026.0.3/Choreo-v2026.0.3-Windows-x86_64-standalone.zip",
-        sha256 = "bd81fba4f210b105003660d8963ee8ad4fe92340d0216f055544b89bf3ba73c3",
+        url = "https://github.com/SleipnirGroup/Choreo/releases/download/v2027.0.0-alpha-3/Choreo-v2027.0.0-alpha-3-Windows-x86_64-standalone.zip",
+        sha256 = "ec62d9488ea6c45f861fefd01df7eb24b92d242d6cea5080bd2ecc43bcd7c0ce",
         build_file_content = """exports_files(["choreo.exe", "choreo-cli.exe", ])""",
     )
 
-def setup_legacy_bzlmodrio_choreolib_cpp_dependencies():
-    __setup_bzlmodrio_choreolib_cpp_dependencies(None)
-
-setup_bzlmodrio_choreolib_cpp_dependencies = module_extension(
+deps = module_extension(
     __setup_bzlmodrio_choreolib_cpp_dependencies,
 )

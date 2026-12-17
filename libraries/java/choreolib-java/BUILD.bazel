@@ -6,7 +6,7 @@ java_import(
     jars = ["@choreo_choreolib_java//jar:file"],
     visibility = ["//visibility:public"],
     deps = [
-        "@bzlmodrio-allwpilib//libraries/java/wpilibNewCommands",
+        "@bzlmodrio-allwpilib//libraries/java/commandsv2",
         "@bzlmodrio-allwpilib//libraries/java/wpilibj",
         artifact("com.google.code.gson:gson"),
     ],

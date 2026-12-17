@@ -1,23 +1,23 @@
 module(
     name = "bzlmodrio-choreolib",
-    version = "2026.0.3",
-    compatibility_level = 2026,
+    version = "2027.0.0-alpha-3",
 )
 
+bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2")
 bazel_dep(name = "platforms", version = "0.0.11")
-bazel_dep(name = "rules_cc", version = "0.1.5")
-bazel_dep(name = "rules_java", version = "8.14.0")
-bazel_dep(name = "rules_jvm_external", version = "6.3")
-bazel_dep(name = "rules_bzlmodrio_toolchains", version = "2025-1.bcr5")
-bazel_dep(name = "rules_bzlmodrio_jdk", version = "17.0.12-7.bcr1")
-bazel_dep(name = "bzlmodrio-allwpilib", version = "2026.1.1")
-bazel_dep(name = "bzlmodrio-opencv", version = "2025.4.10.0-3.bcr3")
-bazel_dep(name = "bzlmodrio-ni", version = "2026.1.0")
+bazel_dep(name = "rules_cc", version = "0.2.13")
+bazel_dep(name = "rules_java", version = "8.16.1")
+bazel_dep(name = "rules_jvm_external", version = "6.8")
+bazel_dep(name = "wpilib_toolchains", version = "2027-1.bcr1")
+
+# bazel_dep(name = "rules_bzlmodrio_jdk", version = "17.0.12-7.bcr1")
+bazel_dep(name = "bzlmodrio-allwpilib", version = "2027.0.0-alpha-8")
+bazel_dep(name = "bzlmodrio-opencv", version = "2027.4.13.0-3")
 
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
 maven.install(
     artifacts = [
-        "com.google.code.gson:gson:2.10.1",
+        "com.google.code.gson:gson:2.11.0",
     ],
     repositories = [
         "https://repo1.maven.org/maven2",
@@ -30,13 +30,12 @@ use_repo(
     "maven",
 )
 
-setup_bzlmodrio_choreolib_cpp_dependencies = use_extension("//:maven_cpp_deps.bzl", "setup_bzlmodrio_choreolib_cpp_dependencies")
+deps = use_extension("//:maven_cpp_deps.bzl", "deps")
 use_repo(
-    setup_bzlmodrio_choreolib_cpp_dependencies,
+    deps,
     "bazelrio_choreo_choreolib-cpp_headers",
-    "bazelrio_choreo_choreolib-cpp_linuxarm32",
     "bazelrio_choreo_choreolib-cpp_linuxarm64",
-    "bazelrio_choreo_choreolib-cpp_linuxathena",
+    "bazelrio_choreo_choreolib-cpp_linuxsystemcore",
     "bazelrio_choreo_choreolib-cpp_linuxx86-64",
     "bazelrio_choreo_choreolib-cpp_osxuniversal",
     "bazelrio_choreo_choreolib-cpp_windowsx86-64",
