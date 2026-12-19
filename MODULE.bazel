@@ -11,8 +11,8 @@ bazel_dep(name = "rules_jvm_external", version = "6.8")
 bazel_dep(name = "wpilib_toolchains", version = "2027-1.bcr1")
 
 # bazel_dep(name = "rules_bzlmodrio_jdk", version = "17.0.12-7.bcr1")
-bazel_dep(name = "bzlmodrio-allwpilib", version = "2027.0.0-alpha-8")
-bazel_dep(name = "bzlmodrio-opencv", version = "2027.4.13.0-3")
+bazel_dep(name = "bzlmodrio-allwpilib", version = "2027.0.0-alpha-8.bcr1")
+bazel_dep(name = "bzlmodrio-opencv", version = "2027.4.13.0-4")
 
 maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
 maven.install(

@@ -115,6 +115,10 @@ def __setup_bzlmodrio_choreolib_cpp_dependencies(mctx):
         build_file_content = """exports_files(["choreo.exe", "choreo-cli.exe", ])""",
     )
 
+    return mctx.extension_metadata(
+        reproducible = True,
+    )
+
 deps = module_extension(
     __setup_bzlmodrio_choreolib_cpp_dependencies,
 )
