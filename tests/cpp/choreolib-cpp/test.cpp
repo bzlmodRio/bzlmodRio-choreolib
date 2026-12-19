@@ -1,6 +1,7 @@
 
-#include <choreo/Choreo.hpp>
 #include <wpi/hal/HAL.h>
+
+#include <choreo/Choreo.hpp>
 
 #include "gtest/gtest.h"
 
